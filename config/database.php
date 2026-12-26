@@ -15,7 +15,7 @@ return [
         // Runtime connection: Neon pooled endpoint (PgBouncer) with TLS required
         'pgsql' => [
             'driver' => 'pgsql',
-            'url' => env('DB_URL'),
+            'url' => env('DB_URL', env('DATABASE_URL')),
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),
             'database' => env('DB_DATABASE', 'neondb'),
@@ -31,7 +31,7 @@ return [
         // Migration connection: Neon direct endpoint (php artisan migrate --database=pgsql_direct)
         'pgsql_direct' => [
             'driver' => 'pgsql',
-            'url' => env('DB_DIRECT_URL'),
+            'url' => env('DB_DIRECT_URL', env('DATABASE_URL_UNPOOLED')),
             'charset' => env('DB_CHARSET', 'utf8'),
             'prefix' => '',
             'prefix_indexes' => true,
